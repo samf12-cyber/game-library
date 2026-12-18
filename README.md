@@ -1,2 +1,2 @@
 # game-library
-A simple, userfriedngly game library 
+A simple, userfriendly game library 
