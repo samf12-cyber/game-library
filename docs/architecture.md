@@ -49,9 +49,11 @@ there is no service locator. The initial shell registers `MainViewModel` and `Ma
 as singletons. Feature pages should be transient, while long-lived application services
 can be singletons.
 
-Infrastructure registrations should be exposed through an `AddInfrastructure` extension
-method in the Infrastructure project when the first adapter is added. This keeps concrete
-infrastructure types out of ViewModels.
+Infrastructure registrations are exposed through `AddInfrastructure` in
+`GameShelf.Infrastructure.DependencyInjection`. `ServiceRegistration` calls it and also
+registers `IGameLibraryService` (scoped). Infrastructure registers the EF Core
+`GameShelfDbContext` and `IGameRepository` (scoped) so a repository and context share a
+lifetime within a scope.
 
 ## MVVM
 
@@ -81,6 +83,36 @@ Handled error paths:
 
 Logs are flushed during shutdown.
 
+## Backend (Phase 2A)
+
+- **Domain (Core):** `Game` model, `IGameRepository`, `IGameLibraryService`, and domain
+  exceptions (`GameValidationException`, `GameNotFoundException`, `DuplicateGameException`,
+  `GameStorageException`). `GameLibraryService` owns validation/normalization and duplicate
+  checks; it does not depend on EF Core or WPF.
+- **Persistence (Infrastructure):** EF Core SQLite (`Microsoft.EntityFrameworkCore.Sqlite`)
+  with `GameShelfDbContext`, `GameConfiguration`, and `SqliteGameRepository`. The
+  executable path has a unique, case-insensitive (`NOCASE`) index. The repository maps
+  SQLite unique-constraint violations to `DuplicateGameException` and wraps other update
+  failures as `GameStorageException` so database details do not leak into Core.
+- **Database location:** `%LOCALAPPDATA%\GameShelf\gameshelf.db` (via
+  `DatabaseOptions.GetDefaultDatabasePath()`; falls back to the user profile if
+  LocalApplicationData is unavailable). The directory is created if missing.
+- **Initialization:** `DatabaseInitializer.InitializeAsync` runs during `App.OnStartup`
+  (after the host starts, before showing the main window) inside its own DI scope. It uses
+  `EnsureCreatedAsync` and **does not delete or recreate existing data**. Limitation:
+  `EnsureCreated` does not apply schema migrations; when the model evolves, migrate to EF
+  Core migrations.
+- **UI integration/lifetimes:** `MainViewModel` is singleton and receives
+  `IServiceScopeFactory` (not a scoped service) so future UI work can resolve scoped backend
+  services (e.g. `IGameLibraryService`/DbContext) per operation and dispose the scope after
+  use. `IGameLibraryService`, `IGameRepository`, and `GameShelfDbContext` are scoped. The
+  current shell remains the Phase 1 empty-library view; no fake game management UI is exposed yet.
+- **Windows path semantics (testing limitation):** The backend enforces fully qualified,
+  normalized executable paths and relies on a case-insensitive (`NOCASE`) SQLite unique index
+  for duplicate prevention. Linux-hosted automated tests validate logic and SQLite behavior
+  but do **not** fully prove Windows drive-letter/UNC/extended-path semantics or real
+  Windows filesystem case behavior; Windows runtime/CI verification is still required.
+
 ## Extending the application
 
 A typical feature follows this path:
@@ -91,7 +123,6 @@ A typical feature follows this path:
 3. Add a ViewModel and View to `GameShelf.App`.
 4. Register the services in the composition root.
 
-Persistence technology is intentionally deferred until the library feature milestone.
 Core and Infrastructure target `net10.0` and remain platform-neutral; Windows-specific
 implementations belong in Infrastructure behind Core interfaces. The WPF host remains
 Windows-only, but a future Linux or macOS front end could reuse the Core and Infrastructure

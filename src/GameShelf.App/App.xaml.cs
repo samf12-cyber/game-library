@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Threading;
 using GameShelf.App.Startup;
 using GameShelf.App.Views;
+using GameShelf.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -34,6 +35,8 @@ public partial class App : Application
 
             _logger = _host.Services.GetRequiredService<ILogger<App>>();
             _logger.LogInformation("GameShelf is starting.");
+
+            await DatabaseInitializer.InitializeAsync(_host.Services, CancellationToken.None);
 
             var mainWindow = _host.Services.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;

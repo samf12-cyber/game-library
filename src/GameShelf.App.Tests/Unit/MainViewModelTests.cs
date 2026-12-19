@@ -1,4 +1,5 @@
 using GameShelf.App.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xunit;
 
@@ -11,7 +12,7 @@ public sealed class MainViewModelTests
     {
         var logger = new RecordingLogger<MainViewModel>();
 
-        _ = new MainViewModel(logger);
+        _ = new MainViewModel(logger, new ServiceCollection().BuildServiceProvider().GetRequiredService<IServiceScopeFactory>());
 
         var entry = Assert.Single(logger.Entries);
         Assert.Equal(LogLevel.Information, entry.Level);
@@ -21,7 +22,9 @@ public sealed class MainViewModelTests
     [Fact]
     public void ShellContent_DescribesTheEmptyLibrary()
     {
-        var viewModel = new MainViewModel(new RecordingLogger<MainViewModel>());
+        var viewModel = new MainViewModel(
+            new RecordingLogger<MainViewModel>(),
+            new ServiceCollection().BuildServiceProvider().GetRequiredService<IServiceScopeFactory>());
 
         Assert.Equal("Library", viewModel.LibraryTitle);
         Assert.Equal("Your library is empty", viewModel.EmptyStateTitle);

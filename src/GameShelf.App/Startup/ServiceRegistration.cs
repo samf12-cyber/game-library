@@ -1,5 +1,8 @@
 using GameShelf.App.ViewModels;
 using GameShelf.App.Views;
+using GameShelf.Core.Interfaces;
+using GameShelf.Core.Services;
+using GameShelf.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -23,6 +26,9 @@ internal static class ServiceRegistration
         builder.Logging.ClearProviders();
         builder.Services.AddSerilog((services, loggerConfiguration) =>
             LoggingSetup.ConfigureHost(loggerConfiguration, builder.Configuration, services));
+
+        builder.Services.AddInfrastructure();
+        builder.Services.AddScoped<IGameLibraryService, GameLibraryService>();
 
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<MainWindow>();
