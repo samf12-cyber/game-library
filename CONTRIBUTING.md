@@ -1,6 +1,6 @@
 # Contributing to GameShelf
 
-Thanks for your interest! GameShelf is in its earliest scaffolding phase.
+Thanks for your interest! GameShelf is in its foundation phase.
 
 ## Getting started
 
@@ -17,4 +17,4 @@ Thanks for your interest! GameShelf is in its earliest scaffolding phase.
 - Add tests under `GameShelf.Tests/Unit` or `GameShelf.Tests/Integration` alongside new behaviour.
 - Keep changes focused and include a clear description in your pull request.
 
-No application features are implemented yet; please discuss larger changes before starting work.
+No game library features are implemented yet; please discuss larger changes before starting work.
