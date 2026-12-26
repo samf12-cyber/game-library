@@ -1,7 +1,10 @@
 using System.Windows;
 using System.Windows.Threading;
 using GameShelf.App.Startup;
+using GameShelf.App.Theme;
 using GameShelf.App.Views;
+using GameShelf.Core.Interfaces;
+using GameShelf.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -35,6 +38,9 @@ public partial class App : Application
             _logger = _host.Services.GetRequiredService<ILogger<App>>();
             _logger.LogInformation("GameShelf is starting.");
 
+            await DatabaseInitializer.InitializeAsync(_host.Services, CancellationToken.None);
+            await ApplyPersistedThemeAsync(_host.Services);
+
             var mainWindow = _host.Services.GetRequiredService<MainWindow>();
             MainWindow = mainWindow;
             mainWindow.Show();
@@ -51,6 +57,32 @@ public partial class App : Application
                 MessageBoxImage.Error);
 
             Shutdown(1);
+        }
+    }
+
+    private async Task ApplyPersistedThemeAsync(IServiceProvider services)
+    {
+        var options = services.GetRequiredService<GlassVariantOptions>();
+        if (options.HasExplicitVariant)
+        {
+            return;
+        }
+
+        try
+        {
+            using var scope = services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            var settings = scope.ServiceProvider.GetRequiredService<ISettingsService>();
+            var savedTheme = await settings.GetAsync("theme.variant");
+            if (GlassVariantParser.TryFromName(savedTheme, out var variant))
+            {
+                options.InitialVariant = variant;
+            }
+        }
+        catch (Exception exception)
+        {
+            // A settings read failure must not stop the shell; Soft remains
+            // the default and the in-app toggle can save a fresh choice.
+            _logger?.LogWarning(exception, "Could not load the persisted glass theme.");
         }
     }
 
