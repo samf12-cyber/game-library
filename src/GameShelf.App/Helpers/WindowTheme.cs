@@ -14,27 +14,45 @@ internal static class WindowTheme
 
     public static void ApplyDarkTitleBar(Window window)
     {
-        var handle = new WindowInteropHelper(window).Handle;
-        if (handle == IntPtr.Zero)
+        // Graceful fallback (ported from the glass prototype's helper, which
+        // otherwise duplicated this class): if DWM is unavailable the
+        // standard Windows title bar is kept.
+        try
         {
-            return;
-        }
+            var handle = new WindowInteropHelper(window).Handle;
+            if (handle == IntPtr.Zero)
+            {
+                return;
+            }
 
-        var enabled = 1;
-        var result = DwmSetWindowAttribute(
-            handle,
-            DwmwaUseImmersiveDarkMode,
-            ref enabled,
-            sizeof(int));
-
-        if (result != 0)
-        {
-            // Windows 10 builds before 2004 used attribute 19.
-            DwmSetWindowAttribute(
+            var enabled = 1;
+            var result = DwmSetWindowAttribute(
                 handle,
-                DwmwaUseImmersiveDarkModeBefore20H1,
+                DwmwaUseImmersiveDarkMode,
                 ref enabled,
                 sizeof(int));
+
+            if (result != 0)
+            {
+                // Windows 10 builds before 2004 used attribute 19.
+                DwmSetWindowAttribute(
+                    handle,
+                    DwmwaUseImmersiveDarkModeBefore20H1,
+                    ref enabled,
+                    sizeof(int));
+            }
+        }
+        catch (DllNotFoundException)
+        {
+            // DWM is not available; keep the standard frame.
+        }
+        catch (EntryPointNotFoundException)
+        {
+            // Older Windows builds do not expose this attribute.
+        }
+        catch (COMException)
+        {
+            // The window may not have a DWM frame yet; standard chrome is fine.
         }
     }
 

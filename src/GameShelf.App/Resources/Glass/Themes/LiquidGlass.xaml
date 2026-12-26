@@ -1,0 +1,162 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Liquid Glass theme tokens.
+        Stronger transparency, brighter reflections, deeper shadows and a cyan accent.
+        Every key in this dictionary must also exist in SoftGlass.xaml.
+    -->
+
+    <!-- Window backdrop -->
+    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#070B12" Offset="0" />
+        <GradientStop Color="#0C1725" Offset="0.5" />
+        <GradientStop Color="#07101A" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="WindowOverlayBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#00000000" Offset="0" />
+        <GradientStop Color="#26000000" Offset="0.7" />
+        <GradientStop Color="#4D000000" Offset="1" />
+    </LinearGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraPrimaryBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#667A5CFF" Offset="0" />
+        <GradientStop Color="#007A5CFF" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraSecondaryBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#557C4DFF" Offset="0" />
+        <GradientStop Color="#007C4DFF" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraTertiaryBrush" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#447DE3FF" Offset="0" />
+        <GradientStop Color="#007DE3FF" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- Sidebar -->
+    <LinearGradientBrush x:Key="SidebarBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#A60B121C" Offset="0" />
+        <GradientStop Color="#8C091018" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="SidebarBorderBrush" Color="#3DFFFFFF" />
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#A3172231" />
+    <SolidColorBrush x:Key="SurfaceStrongBrush" Color="#BF1D2A3D" />
+    <SolidColorBrush x:Key="SurfaceSoftBrush" Color="#73121A26" />
+    <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#4DFFFFFF" />
+    <SolidColorBrush x:Key="CardBrush" Color="#99162130" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#44FFFFFF" />
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#18FFFFFF" />
+    <SolidColorBrush x:Key="NavHoverBrush" Color="#1CFFFFFF" />
+    <SolidColorBrush x:Key="NavSelectedBrush" Color="#2B557A" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#33FFFFFF" />
+
+    <!-- Glass material -->
+    <LinearGradientBrush x:Key="GlassHighlightBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#33FFFFFF" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="0.46" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassReflectionBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2EFFFFFF" Offset="0" />
+        <GradientStop Color="#0FFFFFFF" Offset="0.35" />
+        <GradientStop Color="#00FFFFFF" Offset="0.7" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassSheenBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#66FFFFFF" Offset="0" />
+        <GradientStop Color="#1AFFFFFF" Offset="0.42" />
+        <GradientStop Color="#00000000" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Accent and text -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#7DE3FF" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#A6EEFF" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#061018" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F7FBFF" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B6C5D8" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#93A6BE" />
+    <SolidColorBrush x:Key="BadgeBrush" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="BadgeTextBrush" Color="#D8E7F5" />
+    <SolidColorBrush x:Key="GoldBrush" Color="#FFD166" />
+    <SolidColorBrush x:Key="MintBrush" Color="#7DE3FF" />
+    <SolidColorBrush x:Key="FocusRingBrush" Color="#7DE3FF" />
+
+    <LinearGradientBrush x:Key="AvatarBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#7DE3FF" Offset="0" />
+        <GradientStop Color="#9B8CFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Artwork placeholders -->
+    <SolidColorBrush x:Key="CoverInitialsBrush" Color="#44FFFFFF" />
+
+    <LinearGradientBrush x:Key="CoverGradientA" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#244A78" Offset="0" />
+        <GradientStop Color="#3A2A72" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CoverGradientB" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1B5A5A" Offset="0" />
+        <GradientStop Color="#2A4A7A" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CoverGradientC" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3A2440" Offset="0" />
+        <GradientStop Color="#5A3350" Offset="0.55" />
+        <GradientStop Color="#1A2030" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CoverGradientD" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#24446E" Offset="0" />
+        <GradientStop Color="#452A72" Offset="0.55" />
+        <GradientStop Color="#121A2A" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroArtworkBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2A3C5C" Offset="0" />
+        <GradientStop Color="#4A357A" Offset="0.5" />
+        <GradientStop Color="#161E30" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Elevation -->
+    <DropShadowEffect x:Key="PanelShadow"
+                      x:Shared="False"
+                      Color="#000000"
+                      BlurRadius="38"
+                      ShadowDepth="14"
+                      Opacity="0.38"
+                      Direction="270"
+                      RenderingBias="Performance" />
+
+    <DropShadowEffect x:Key="CardShadow"
+                      x:Shared="False"
+                      Color="#000000"
+                      BlurRadius="24"
+                      ShadowDepth="8"
+                      Opacity="0.30"
+                      Direction="270"
+                      RenderingBias="Performance" />
+
+    <DropShadowEffect x:Key="FloatingShadow"
+                      x:Shared="False"
+                      Color="#000000"
+                      BlurRadius="46"
+                      ShadowDepth="18"
+                      Opacity="0.44"
+                      Direction="270"
+                      RenderingBias="Performance" />
+
+    <DropShadowEffect x:Key="ButtonShadow"
+                      x:Shared="False"
+                      Color="#000000"
+                      BlurRadius="16"
+                      ShadowDepth="5"
+                      Opacity="0.26"
+                      Direction="270"
+                      RenderingBias="Performance" />
+
+</ResourceDictionary>

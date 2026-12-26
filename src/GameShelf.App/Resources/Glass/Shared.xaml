@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Shared, theme-neutral design system.
+        Order matters: tokens feed components, components feed each other.
+        Theme dictionaries (SoftGlass / LiquidGlass) are merged at runtime by ThemeManager.
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Tokens/Spacing.xaml" />
+        <ResourceDictionary Source="Tokens/CornerRadii.xaml" />
+        <ResourceDictionary Source="Tokens/Typography.xaml" />
+        <ResourceDictionary Source="Tokens/Dimensions.xaml" />
+        <ResourceDictionary Source="Tokens/Decor.xaml" />
+        <ResourceDictionary Source="Components/Icons.xaml" />
+        <ResourceDictionary Source="Components/Surfaces.xaml" />
+        <ResourceDictionary Source="Components/Buttons.xaml" />
+        <ResourceDictionary Source="Components/Navigation.xaml" />
+        <ResourceDictionary Source="Components/Inputs.xaml" />
+        <ResourceDictionary Source="Components/Cards.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>

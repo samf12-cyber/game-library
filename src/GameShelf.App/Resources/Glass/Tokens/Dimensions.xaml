@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Component dimensions. Shared by both themes so sizing stays identical. -->
+    <GridLength x:Key="SidebarColumn">236</GridLength>
+    <GridLength x:Key="RightRailColumn">308</GridLength>
+    <GridLength x:Key="CoverImageRow">116</GridLength>
+
+    <sys:Double x:Key="SearchWidth">250</sys:Double>
+    <sys:Double x:Key="ControlHeight">42</sys:Double>
+    <sys:Double x:Key="IconButtonSize">42</sys:Double>
+    <sys:Double x:Key="AvatarSize">36</sys:Double>
+    <sys:Double x:Key="LogoSize">42</sys:Double>
+    <sys:Double x:Key="CoverThumbSize">84</sys:Double>
+    <sys:Double x:Key="HeroPanelHeight">196</sys:Double>
+    <sys:Double x:Key="ContinueCardHeight">112</sys:Double>
+    <sys:Double x:Key="RecentCardHeight">200</sys:Double>
+    <sys:Double x:Key="RailCoverHeight">160</sys:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,111 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:GameShelf.App.Controls.Glass">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../Tokens/CornerRadii.xaml" />
+        <ResourceDictionary Source="../Tokens/Typography.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Sidebar navigation row with proper selected, hover and focus states. -->
+    <Style TargetType="{x:Type controls:GlassNavigationItem}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeControl}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:GlassNavigationItem}">
+                    <Grid>
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{StaticResource RadiusButton}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="17" Height="17" VerticalAlignment="Center">
+                                    <Path x:Name="StrokeIcon"
+                                          Data="{TemplateBinding Icon}"
+                                          Stroke="{TemplateBinding Foreground}"
+                                          StrokeThickness="1.7"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Fill="Transparent"
+                                          Stretch="Uniform" />
+                                    <Path x:Name="FillIcon"
+                                          Data="{TemplateBinding Icon}"
+                                          Fill="{TemplateBinding Foreground}"
+                                          Stretch="Uniform"
+                                          Visibility="Collapsed" />
+                                    <Ellipse x:Name="Dot"
+                                             Width="7"
+                                             Height="7"
+                                             Fill="{TemplateBinding DotBrush}"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center" />
+                                </Grid>
+                                <TextBlock Grid.Column="1"
+                                           Text="{TemplateBinding Text}"
+                                           Margin="12,0,0,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           Foreground="{TemplateBinding Foreground}" />
+                                <TextBlock x:Name="Trailing"
+                                           Grid.Column="2"
+                                           Text="{TemplateBinding TrailingText}"
+                                           VerticalAlignment="Center"
+                                           FontSize="{StaticResource FontSizeCaption}"
+                                           Foreground="{DynamicResource TextMutedBrush}" />
+                            </Grid>
+                        </Border>
+                        <Border x:Name="SelectionBar"
+                                Width="3"
+                                Height="18"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Margin="2,0,0,0"
+                                CornerRadius="2"
+                                Background="{DynamicResource AccentBrush}"
+                                Visibility="Collapsed" />
+                        <Border x:Name="FocusRing"
+                                CornerRadius="{StaticResource RadiusButton}"
+                                BorderBrush="{DynamicResource FocusRingBrush}"
+                                BorderThickness="2"
+                                Margin="-2"
+                                Visibility="Collapsed"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IconFilled" Value="True">
+                            <Setter TargetName="FillIcon" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="StrokeIcon" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NavHoverBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+                            <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="StrokeIcon" Property="Stroke" Value="{DynamicResource AccentBrush}" />
+                            <Setter TargetName="FillIcon" Property="Fill" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
